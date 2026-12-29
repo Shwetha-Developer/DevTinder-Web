@@ -1,9 +1,18 @@
-import { useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Body from './Body.jsx'
+import Login from './Login.jsx'
+import Profile from './Profile.jsx'
 function App() {
-  const [count, setCount] = useState(0)
   return (
     <>
-      <h1>Welcome to DevTinder</h1>
+      <BrowserRouter basename="/">
+      <Routes>
+<Route path="/" element={<Body></Body>} >
+  <Route path="login" element={<Login />} />
+  <Route path="profile" element={<Profile />} />
+</Route>
+      </Routes>
+      </BrowserRouter>
     </>
   )
 }
