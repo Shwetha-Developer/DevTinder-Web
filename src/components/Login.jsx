@@ -1,16 +1,31 @@
 
 import axios from "axios";
+import { BASE_URL } from "../utils/constants.js";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { addUser } from "../utils/userSlice.js";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
     const [email,setEmail]=useState("shwetha@gmail.com");
     const [password,setPassword]=useState("Shwetha@123");
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
 
     const handleLogin=async()=>{
-        const response=await axios.post("http://localhost:7777/login",{
-            email,
-            password
-        })
+      try{
+        const response = await axios.post(`${BASE_URL}/login`, {
+          email,
+          password
+        }, {
+          withCredentials: true
+        });
+        // console.log(response.data);
+        dispatch(addUser(response.data));
+        navigate("/feed");
+      } catch (error) {
+        console.error(error);
+      }
     }
     return (
         <div className="flex justify-center my-10">

@@ -1,4 +1,7 @@
+import { useSelector } from "react-redux";
+
 const Navbar = () => {
+  const user = useSelector((state) => state.user);
     return (
         <>
          <div className="navbar  bg-neutral text-neutral-content shadow-sm">
@@ -6,12 +9,13 @@ const Navbar = () => {
     <a className="btn btn-ghost text-neutral-content text-xl hover:text-primary">DevTinder</a>
   </div>
   <div className="flex gap-2">
-    <div className="dropdown dropdown-end mx-5 text-neutral-content">
+    <p>{user?.firstName || "fdd"}</p>
+    {user && <div className="dropdown dropdown-end mx-5 text-neutral-content">
       <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
         <div className="w-10 rounded-full">
           <img
-            alt="Tailwind CSS Navbar component"
-            src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" />
+            alt="user photo"
+            src={user?.avatar || ""} />
         </div>
       </div>
       <ul
@@ -26,7 +30,7 @@ const Navbar = () => {
         <li><a className="text-dark">Settings</a></li>
         <li><a className="text-dark">Logout</a></li>
       </ul>
-    </div>
+    </div>}
   </div>
 </div>
         </>
