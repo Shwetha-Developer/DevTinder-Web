@@ -22,7 +22,7 @@ const Login = () => {
         });
         // console.log(response.data);
         dispatch(addUser(response.data));
-        navigate("/feed");
+        navigate("/");
       } catch (error) {
         console.error(error);
       }

@@ -21,7 +21,10 @@
 - login and see if ur data is coming in the store
 - navbar should update as soon as user login
 - refactor out code to add constants file + create a components folder
-
+- you should not be access other routes without login
+- If token is not present,redirect user to login page 
+- logout
+- profile
 
 Body
     NavBar
