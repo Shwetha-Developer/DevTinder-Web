@@ -1,8 +1,23 @@
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import { removeUser } from "../utils/userSlice.js";
 import { Link } from "react-router-dom";
+import axios from "axios";
+import { BASE_URL } from "../utils/constants.js";
 
 const Navbar = () => {
   const user = useSelector((state) => state.user);
+const dispatch = useDispatch();
+const navigate = useNavigate();
+  const handleLogout = async() => {
+    try{
+      await axios.post(`${BASE_URL}/logout`,{withCredentials: true});
+dispatch(removeUser())
+navigate('/login');
+    } catch (error) {
+      console.error(error);
+    }
+    // Implement logout logic here
+  };
     return (
         <>
          <div className="navbar  bg-neutral text-neutral-content shadow-sm">
@@ -29,7 +44,7 @@ const Navbar = () => {
           </Link>
         </li>
         <li><a className="text-dark">Settings</a></li>
-        <li><a className="text-dark">Logout</a></li>
+        <li><a className="text-dark" onClick={handleLogout}>Logout</a></li>
       </ul>
     </div>}
   </div>
